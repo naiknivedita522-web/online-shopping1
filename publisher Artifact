@@ -1,0 +1,30 @@
+# Simple Online Shopping Cart
+
+products = {
+    "laptop": 50000,
+    "phone": 20000,
+    "headphones": 2000,
+    "mouse": 500
+}
+
+cart = []
+total = 0
+
+print("Available products:")
+for item, price in products.items():
+    print(f"{item}: ₹{price}")
+
+while True:
+    choice = input("\nEnter product name to add to cart (or 'done' to finish): ").lower()
+    
+    if choice == "done":
+        break
+    elif choice in products:
+        cart.append(choice)
+        total += products[choice]
+        print(f"{choice} added to cart.")
+    else:
+        print("Product not found.")
+
+print("\nYour Cart:", cart)
+print("Total Amount: ₹", total)
